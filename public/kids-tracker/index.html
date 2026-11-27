@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3ff">
+<meta name="description" content="A little encouragement, every day. A weekly work, kindness, and rewards tracker for your whole family, saved in your browser.">
+<title>Little Stars · Weekly Kids Tracker</title>
+<style>
+:root{color-scheme:light;--ink:#302a47;--muted:#6f687f;--purple:#7050ba;--line:#e9e3f0;--gold:#946300;--paper:#fff;--pink:#fff0f1;--mint:#ecf8f1;--lilac:#f2edfc;--yellow:#fff6d8;--radius:22px;font:16px/1.5 ui-rounded,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#faf8fc}button,input,textarea{font:inherit}button,a,input,textarea{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button,input,textarea{border-radius:12px}button{min-height:44px;padding:10px 17px;border:1px solid var(--line);background:white;color:var(--ink);font-weight:650;transition:background .15s,transform .15s}button:hover{background:var(--lilac)}button:active{transform:scale(.97)}button:disabled{cursor:not-allowed;opacity:.5}a{color:var(--purple);text-underline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #8760cf;outline-offset:3px}input,textarea{color:var(--ink);border:1px solid #d8cfe4;background:white;padding:10px 12px;max-width:100%}textarea{resize:vertical;width:100%;min-height:106px}input::placeholder,textarea::placeholder{color:#82788f;opacity:1}input[aria-invalid=true]{border-color:#a83147}label{font-weight:650;font-size:.85rem}.field{display:grid;gap:6px}.primary{background:var(--purple);color:white;border-color:var(--purple)}.primary:hover{background:#5e3ca5}.soft{background:var(--lilac);border-color:transparent;color:#5e4295}.danger{color:#a83147}.text-button{border-color:transparent;background:transparent;font-size:.85rem;padding:8px 12px}.hidden,[hidden]{display:none!important}.print-value{display:none}.shell{width:min(1260px,calc(100% - 64px));margin:auto}.topbar{border-bottom:1px solid var(--line);background:#fffdfd}.topbar .shell{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:83px}.brand{display:flex;gap:11px;align-items:center;font-size:1.2rem;font-weight:800;text-decoration:none;color:var(--ink)}.brand-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#ffe69b;font-size:28px;color:#825700;transform:rotate(-7deg)}.top-label{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-weight:750;font-size:.73rem;color:var(--purple)}.hero{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:44px 0 30px}h1{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.055em;line-height:1.12;margin:10px 0 15px;font-weight:850}h1 em{font-style:normal;color:var(--purple)}h2,h3,p{margin-top:0}h2{font-size:1.35rem;letter-spacing:-.025em;margin-bottom:5px}h3{font-size:1rem;margin-bottom:0}.subtext{color:var(--muted);font-size:.9rem}.hero p{margin-bottom:0;max-width:560px}.star-bank{min-width:195px;background:var(--yellow);border:1px solid #f3df9b;padding:20px 30px;text-align:center;border-radius:28px;transform:rotate(2deg)}.star-bank strong{font-size:2.8rem;line-height:1.2;font-weight:850;color:#705119}.star-bank span{display:block;color:#705119;font-size:.82rem;font-weight:650}.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:20px;background:white;border:1px solid var(--line);border-radius:var(--radius)}.toolbar .spacer{flex:1}.toolbar input{min-height:44px}.save{font-size:.78rem;color:#426c55;align-self:center}.save.error{color:#a83147}.message{border-radius:12px;margin:16px 0;padding:12px 16px;background:#fff2dc;color:#694719;font-size:.9rem;white-space:pre-wrap}.message:empty{display:none}.child-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 28px}.child-nav a{padding:7px 17px;background:#eee7fa;border-radius:30px;color:#594180;text-decoration:none;font-size:.85rem;font-weight:650}.child-panel{margin:0 0 32px;border:1px solid var(--line);border-radius:26px;background:white;overflow:hidden;box-shadow:0 5px 24px #302a4704;--accent:#eee7fb}.child-panel:nth-child(3n+2){--accent:#e8f5ed}.child-panel:nth-child(3n){--accent:#ffeded}.child-head{background:var(--accent);padding:22px 26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.avatar{font-size:1.8rem;background:#ffffffaa;width:53px;height:53px;display:grid;place-items:center;border-radius:18px}.child-identity{flex:1;min-width:170px}.name-input{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;width:330px;padding:3px 0;background:transparent;border:1px solid transparent;border-bottom-color:#a59ab7;border-radius:0}.child-head .field{gap:2px}.child-score{background:#ffffffbc;border-radius:20px;padding:10px 17px;font-weight:750;color:#72500a}.section{padding:26px;border-top:1px solid var(--line)}.section-title{display:flex;gap:13px;align-items:flex-start;margin-bottom:20px}.step{width:30px;height:30px;display:grid;place-items:center;flex-shrink:0;border-radius:10px;font-size:.8rem;font-weight:800;background:var(--lilac);color:#6b4b9e}.section-title p{margin:3px 0 0;font-size:.85rem;color:var(--muted)}.table-scroll{overflow-x:auto;padding:3px;margin:-3px}table{width:100%;border-collapse:collapse;min-width:760px;table-layout:fixed}thead{background:#faf8fd}th{font-size:.73rem;color:var(--muted);font-weight:750;padding:13px 4px;text-align:center}th:first-child{text-align:left;width:32%;padding-left:13px}th:last-child{width:76px}td{border-bottom:1px solid #f0edf5;text-align:center;padding:8px 2px}td:first-child{text-align:left;padding:8px 8px 8px 0}.task-edit{display:flex;gap:5px;align-items:center}.task-edit input{width:100%;min-width:0;font-size:.86rem;border-color:transparent;padding:10px 8px}.task-edit input:hover,.task-edit input:focus{border-color:#d8cfe4}.delete-task{flex-shrink:0;padding:3px;width:32px;min-height:44px;background:transparent;border-color:transparent;font-size:1.2rem;color:#8b7c95}.star{padding:0;display:inline-grid;place-items:center;min-width:44px;width:44px;height:44px;min-height:44px;border:1px solid transparent;background:transparent;color:#9688a7;font-size:1.9rem;line-height:1}.star:hover{background:var(--yellow)}.star[aria-pressed=true]{color:#a96a00;background:#fff3c5}.star.popped{animation:pop .27s ease-out}.row-total{font-size:.9rem;font-weight:750;color:#766331}.add-task{margin-top:14px}.appreciations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.note-card{background:#faf8fd;border:1px solid var(--line);border-radius:16px;padding:13px}.note-card:nth-child(even){background:#fffaf0}.note-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.note-head label{font-size:.85rem}.note-card textarea{font-size:.84rem;background:#ffffffb3;line-height:1.55;border-color:#e7dfed}.bonus-label{color:var(--muted);font-size:.68rem;font-weight:500;display:block}.progress-meta{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;margin-bottom:8px}.progress-track{height:12px;background:#eee9f3;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#a98adf,#7854b9);transition:width .3s}.rewards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}.reward{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fffdfa}.reward.unlocked{border-color:#80bd98;background:var(--mint)}.reward-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.reward-icon{font-size:1.35rem}.reward-status{font-size:.72rem;font-weight:750;background:#f0ecf4;color:#746a7f;padding:4px 9px;border-radius:20px}.unlocked .reward-status{background:#d4efdf;color:#2e6b46}.threshold{display:flex;align-items:center;gap:6px;margin-bottom:10px}.threshold input{width:88px;font-weight:800;background:#ffffffb3}.reward textarea{font-size:.88rem;background:transparent;border-color:#ded5e7;min-height:90px}.reward-hint{font-size:.75rem;color:var(--muted);min-height:1em;margin:8px 0 0}.empty{text-align:center;padding:46px 20px;background:white;border:1px dashed #c7b6e2;border-radius:var(--radius)}.empty .big{font-size:3rem}.empty p{color:var(--muted)}.footer{border-top:1px solid var(--line);padding:25px 0 35px;margin-top:35px}.footer-row{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.footer small{display:block;font-size:.76rem;color:var(--muted);max-width:720px;margin-top:14px}.footer-actions{display:flex;gap:8px;flex-wrap:wrap}.gate{max-width:570px;margin:0 auto 45px;background:white;border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 10px 50px #59418008}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f5f1fb;padding:5px;border-radius:15px;margin-bottom:25px;gap:5px}.tabs button{background:transparent;border-color:transparent}.tabs button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #302a4710;color:var(--purple)}.gate h2{margin-bottom:6px}.gate .field{margin:18px 0}.gate .code{letter-spacing:.3em;font-size:1.4rem}.gate .primary{width:100%;margin:4px 0 14px}.gate-foot{font-size:.78rem;color:var(--muted);margin-bottom:0}.gate .subtext{margin-bottom:22px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.confetti{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);z-index:11;pointer-events:none;background:#302a47;color:white;padding:13px 22px;border-radius:16px;box-shadow:0 8px 35px #302a4730;text-align:center;max-width:90vw;width:max-content}.print-only{display:none}@keyframes pop{50%{transform:scale(1.25) rotate(-7deg)}}
+@media(min-width:1400px){.appreciations{grid-template-columns:repeat(7,minmax(0,1fr))}.note-card{padding:10px}.note-head{gap:1px;flex-wrap:wrap}.note-card textarea{min-height:140px}}
+@media(max-width:900px){.shell{width:calc(100% - 36px)}.appreciations{grid-template-columns:repeat(2,minmax(0,1fr))}.rewards{gap:10px}.reward{padding:13px}.section{padding:20px}.child-head{padding:20px}.hero{padding-top:30px}.top-label{display:none}}
+@media(max-width:600px){.shell{width:calc(100% - 24px)}.topbar .shell{min-height:70px}.brand{font-size:1.06rem}.hero{gap:12px;padding:28px 0 24px;align-items:flex-start}.hero h1{font-size:2.15rem}.hero p{font-size:.82rem}.star-bank{min-width:100px;padding:14px 9px;border-radius:20px;margin-top:25px}.star-bank strong{font-size:1.9rem}.star-bank span{font-size:.68rem}.toolbar{padding:15px;gap:10px}.toolbar .spacer{display:none}.toolbar .field{width:100%}.toolbar button{flex:1;font-size:.8rem;padding:10px}.toolbar .save{width:100%;order:5}.gate{padding:22px}.rewards{grid-template-columns:1fr}.reward textarea{min-height:68px}.child-head{gap:10px}.name-input{width:100%;font-size:1.3rem}.child-identity{min-width:150px}.child-head .danger{margin-left:auto}.section{padding:18px 14px}.appreciations{gap:9px}.note-card{padding:10px}.note-head{gap:2px;flex-wrap:wrap}.section-title{gap:9px}.section-title h3{font-size:.95rem}.child-score{font-size:.8rem}.avatar{width:44px;height:44px;font-size:1.4rem}}
+/* Short, non-blocking celebrations: transform/opacity only; particles are removed after use. */
+.party-particle{position:absolute;left:var(--x);top:var(--y);display:block;line-height:1;font-style:normal;animation-duration:var(--duration,2s);animation-delay:var(--delay,0s);animation-fill-mode:both;user-select:none}
+.party-confetti{width:10px;height:17px;background:var(--color);border-radius:3px;animation-name:party-rain;animation-timing-function:cubic-bezier(.25,.3,.7,1)}
+.party-stars{font-size:var(--size);color:var(--color);text-shadow:0 0 12px #ffe49c;animation-name:party-burst;animation-timing-function:cubic-bezier(.1,.65,.25,1)}
+.party-balloons{width:var(--size);height:calc(var(--size)*1.2);background:var(--color);border-radius:50% 50% 47% 47%;box-shadow:inset -5px -5px 0 #0000000c;animation-name:party-rise;animation-timing-function:ease-out}
+.party-balloons::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:42px;background:#b7a6cb}
+.party-rockets{font-size:var(--size);text-shadow:0 22px 13px #ffd466;animation-name:party-launch;animation-timing-function:cubic-bezier(.5,.05,.7,.6)}
+.party-ribbons{width:9px;height:var(--size);background:var(--color);border-radius:12px;animation-name:party-ribbon;animation-timing-function:ease-in-out}
+.party-hearts{font-size:var(--size);color:var(--color);animation-name:party-heart;animation-timing-function:ease-out}
+.toast.cheering{animation:cheer-in .3s ease-out}.toast.milestone{background:#594180;border:2px solid #ffe292}
+.score-cheer{animation:score-cheer .45s ease-out}
+@keyframes party-rain{0%{opacity:0;transform:translate3d(0,-30px,0) rotate(0)}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),110vh,0) rotate(var(--spin))}}
+@keyframes party-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0)}15%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(var(--spin))}}
+@keyframes party-rise{0%{opacity:0;transform:translate3d(0,20px,0) rotate(-8deg)}12%{opacity:1}55%{transform:translate3d(var(--sway),-55vh,0) rotate(8deg)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),-125vh,0) rotate(-8deg)}}
+@keyframes party-launch{0%{opacity:0;transform:translate3d(0,30px,0) rotate(-40deg) scale(.6)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),-125vh,0) rotate(-40deg) scale(1.1)}}
+@keyframes party-ribbon{0%{opacity:0;transform:translate3d(0,-35px,0) rotate(-25deg)}12%{opacity:1}45%{transform:translate3d(var(--sway),48vh,0) rotate(120deg)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),110vh,0) rotate(var(--spin))}}
+@keyframes party-heart{0%{opacity:0;transform:translate(-50%,0) scale(.3) rotate(-12deg)}15%{opacity:1;transform:translate(-50%,-25px) scale(1.2) rotate(8deg)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(.8) rotate(-12deg)}}
+@keyframes cheer-in{from{opacity:0;transform:translate(-50%,15px) scale(.85)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes score-cheer{40%{transform:scale(1.12) rotate(-3deg)}75%{transform:scale(.97) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.confetti{display:none}}
+@page{size:landscape;margin:12mm}
+@media print{body{background:white;color:black;font-size:9pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}.shell{width:100%;max-width:none}.topbar,.hero,.toolbar,.child-nav,.footer,.gate,.message,.toast,.confetti,.no-print,.delete-task,.add-task,.editable-screen{display:none!important}.print-only{display:block}.print-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:inherit}.print-heading{margin-bottom:10px}.print-heading h1{font-size:18pt;letter-spacing:-.03em;margin:0 0 5px}.child-panel{border:1px solid #ccc;box-shadow:none;overflow:visible;margin:0 0 20px;break-before:page;border-radius:12px}.child-panel:first-child{break-before:auto}.child-head{padding:10px 15px;break-inside:avoid}.child-identity .print-value{font-size:18pt;font-weight:800}.child-head label{display:none}.section{padding:10px 12px}.section-title{margin-bottom:7px}.section-title p{font-size:9pt}.section-title,.progress-meta{break-after:avoid}table{min-width:0;table-layout:fixed;font-size:9pt}thead{display:table-header-group}tr{break-inside:avoid}th{font-size:8pt;padding:6px 2px}td{padding:3px 2px}.table-scroll{overflow:visible}.star{background:transparent!important;color:#777!important;font-size:16pt;min-height:23px;height:23px;width:23px;min-width:23px;border:0}.star[aria-pressed=true]{color:#664100!important}.task-edit .print-value{width:100%;text-align:left;font-size:9pt}.appreciations{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.note-card{break-inside:avoid;padding:7px}.note-head{flex-wrap:nowrap;margin:0}.bonus-label{display:none}.note-card .print-value{min-height:35px;font-size:9pt}.rewards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.reward{break-inside:avoid;padding:10px}.threshold .print-value{font-size:13pt;font-weight:800}.reward .field label{display:none}.reward-top{margin-bottom:5px}.reward-hint{font-size:8pt}.step{width:24px;height:24px}.progress-track{height:8px}.note-head .star{font-size:17pt}.name-input{display:none!important}}
+@media print{.child-head{padding:7px 12px;gap:10px}.avatar{width:34px;height:34px;font-size:20px;border-radius:10px}.child-identity .print-value{font-size:16pt}.child-score{padding:5px 10px;font-size:9pt}.section{padding:7px 12px}.section-title p{display:none}.section-title{margin-bottom:6px;align-items:center}.section-title h3{font-size:10pt}.step{width:20px;height:20px;font-size:8pt}td{padding:2px}.child-panel .section:last-child{break-inside:avoid}.reward-top{float:right;margin:0 0 4px 8px}.reward-icon{display:none}.reward-status{font-size:7pt}.threshold{margin-bottom:4px;min-height:24px}.reward-hint{margin-top:4px}.reward .print-value{font-size:9pt}.reward{padding:8px}.progress-meta{margin-bottom:5px}.rewards{margin-top:7px}.child-panel{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">★</span> Little Stars</a><span class="top-label">A little encouragement, every day</span><button id="lock" class="text-button" hidden>Lock / Switch family</button></div></header>
+<main class="shell">
+  <div class="hero"><div><span class="eyebrow">Weekly work & appreciation tracker</span><h1>Little steps.<br><em>Big things.</em></h1><p class="subtext">Celebrate the helpful habits, kind hearts, and everyday wins that make your family shine.</p></div><div id="family-bank" class="star-bank" hidden><strong id="family-total">0 ★</strong><span>Total family stars</span></div></div>
+  <div id="notice" class="message" role="status" aria-live="polite"></div>
+  <div id="storage-alert" class="message" role="alert" hidden></div>
+  <section id="access" class="gate" aria-label="Family access">
+    <div class="tabs" aria-label="Choose family action"><button id="open-tab" type="button" aria-pressed="true">Open family</button><button id="create-tab" type="button" aria-pressed="false">Create family</button></div>
+    <h2 id="access-title">Welcome back, star team.</h2><p class="subtext" id="access-description">Enter your parent code to open the family saved in this browser.</p>
+    <form id="access-form">
+      <div class="field"><label for="parent-code">Parent code (6–32 letters or numbers)</label><input id="parent-code" class="code" type="password" inputmode="text" pattern="[A-Za-z0-9]{6,32}" minlength="6" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="••••••" aria-describedby="code-format code-help"></div>
+      <div id="confirm-field" class="field" hidden><label for="confirm-code">Confirm parent code</label><input id="confirm-code" class="code" type="password" inputmode="text" pattern="[A-Za-z0-9]{6,32}" minlength="6" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <p id="access-error" class="danger subtext" role="alert"></p>
+      <button id="access-submit" class="primary" type="submit">Open my family →</button>
+    </form>
+    <p class="gate-foot" id="code-format">Use 6–32 letters or numbers. Codes are case-sensitive.</p>
+    <p class="gate-foot" id="code-help">Your code is a convenience gate, not secure authentication. It only opens data saved in this browser. Keep a JSON backup to move devices or recover your tracker.</p>
+  </section>
+  <div id="workspace" hidden>
+    <div class="toolbar"><div class="field"><label for="week">Week of</label><input id="week" type="date" required></div><span id="save-status" class="save" role="status" aria-live="polite">Saved in this browser</span><span class="spacer"></span><button id="add-child" class="primary">+ Add Child</button><button id="reset-week">↻ Start New Week</button><button id="print">Export / Print</button></div>
+    <nav id="child-nav" class="child-nav" aria-label="Jump to a child"></nav>
+    <div class="print-only print-heading"><h1>Little Stars · Weekly Family Tracker</h1><p id="print-summary"></p></div>
+    <div id="children"></div>
+    <div id="empty-family" class="empty" hidden><div class="big" aria-hidden="true">🌱</div><h2>Room for another little star.</h2><p>Add a child to start celebrating their everyday wins.</p><button id="empty-add-child" class="primary">+ Add Child</button></div>
+  </div>
+</main>
+<footer class="footer"><div class="shell"><div class="footer-row"><div><strong>Small wins. So much to celebrate.</strong><div class="subtext">Made for your family’s everyday magic.</div></div><div class="footer-actions"><button id="backup" class="text-button" hidden>↓ Backup JSON</button><button id="restore" class="text-button">↑ Restore JSON</button><button id="recover" class="text-button" hidden>Download stored data</button></div></div><small>Saved on this browser, on this device. Refreshes and site updates keep your data when the site address stays the same. Clearing site data or using private browsing may remove it. Other browsers and devices have separate trackers. Local HTML file storage depends on your browser. Back up regularly; the code does not encrypt your data.</small><input id="restore-file" type="file" accept="application/json,.json" hidden></div></footer>
+<div id="confetti" class="confetti" aria-hidden="true"></div><div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="shell message">Please enable JavaScript to use and save your family tracker.</p></noscript>
+<script>
+(() => {
+'use strict';
+// Keep this key stable across releases. Migrate the schema in decodeStore instead of resetting it.
+const STORAGE_KEY = 'little-stars.family-tracker';
+const SESSION_KEY = 'little-stars.active-family';
+const SCHEMA_VERSION = 1;
+// A superset of the original six-digit format, so existing families need no migration.
+const isValidCode = code => typeof code === 'string' && /^[A-Za-z0-9]{6,32}$/.test(code);
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const DEFAULT_TASKS = ['Make bed & tidy room','Brush teeth (morning & night)','Homework / Reading (20 mins)','Put away toys / backpack','Help with a family chore'];
+const DEFAULT_REWARDS = [['15','Pick Friday night movie or dinner'],['25','30 minutes extra screen time or a special treat'],['35','Small toy, book, or weekend outing of choice']];
+const $ = id => document.getElementById(id);
+const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => 'id-' + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2));
+const clone = value => JSON.parse(JSON.stringify(value));
+const localDate = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+const thisMonday = () => { const date = new Date(); date.setDate(date.getDate() - (date.getDay()+6)%7); return localDate(date); };
+const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number(value.slice(0,4)) >= 1000 && Number(value.slice(0,4)) < 9999 && localDate(new Date(value + 'T12:00:00')) === value;
+const newChild = () => ({id:uid(),name:'',tasks:DEFAULT_TASKS.map(name=>({id:uid(),name,stars:Array(7).fill(false)})),notes:DAYS.map(()=>({text:'',bonus:false})),rewards:DEFAULT_REWARDS.map(([threshold,description])=>({threshold,description}))});
+let store = {schemaVersion:SCHEMA_VERSION,revision:uid(),families:[]};
+let activeId = null, mode = 'open', snapshot = null, readBlocked = false, unavailable = false, unsaved = false, toastTimer, pendingRestore = null;
+const family = () => store.families.find(f=>f.id===activeId);
+const score = child => child.tasks.reduce((n,t)=>n+t.stars.filter(Boolean).length,0)+child.notes.filter(n=>n.bonus).length;
+const thresholdValue = reward => /^\d{1,5}$/.test(reward.threshold) && Number(reward.threshold)>=1 && Number(reward.threshold)<=10000 ? Number(reward.threshold) : null;
+const fail = message => { throw new Error(message); };
+const text = (v,max) => typeof v==='string' && v.length<=max;
+const checkIds = values => values.every(v=>v && typeof v.id==='string' && /^[\w-]{1,100}$/.test(v.id)) && new Set(values.map(v=>v.id)).size===values.length;
+function validateFamily(f, withCode=true) {
+  if (!f || !checkIds([f]) || !validDate(f.week) || (withCode && !isValidCode(f.code)) || !Array.isArray(f.children) || f.children.length>30 || !checkIds(f.children)) fail('Invalid family details.');
+  for (const c of f.children) {
+    if (!text(c.name,120) || !Array.isArray(c.tasks) || c.tasks.length>100 || !checkIds(c.tasks) || !Array.isArray(c.notes) || c.notes.length!==7 || !Array.isArray(c.rewards) || c.rewards.length!==3) fail('Invalid child details.');
+    if (!c.tasks.every(t=>t && text(t.name,200) && Array.isArray(t.stars) && t.stars.length===7 && t.stars.every(s=>typeof s==='boolean'))) fail('Invalid task details.');
+    if (!c.notes.every(n=>n && text(n.text,4000) && typeof n.bonus==='boolean')) fail('Invalid appreciation notes.');
+    if (!c.rewards.every(r=>r && text(r.threshold,10) && text(r.description,1000))) fail('Invalid reward details.');
+  }
+  return f;
+}
+function decodeStore(raw) {
+  const data = JSON.parse(raw);
+  // Add explicit migrations here when introducing a later schema version.
+  if (data?.schemaVersion !== SCHEMA_VERSION) fail('This saved format is not supported by this version. Use the matching or a newer tracker to open it.');
+  if (!text(data.revision,100) || !Array.isArray(data.families) || data.families.length>30 || !checkIds(data.families)) fail('Invalid saved family list.');
+  data.families.forEach(f=>validateFamily(f));
+  if (new Set(data.families.map(f=>f.code)).size!==data.families.length) fail('Duplicate family codes in saved data.');
+  return data;
+}
+function storageWarning(message) { $('storage-alert').hidden=false; $('storage-alert').textContent=message; }
+function load() {
+  try { snapshot=localStorage.getItem(STORAGE_KEY); }
+  catch { unavailable=true; storageWarning('Browser storage is unavailable. Changes will only last while this page stays open. Download a JSON backup before leaving.'); return; }
+  if (snapshot!==null) {
+    try { store=decodeStore(snapshot); }
+    catch (error) { readBlocked=true; storageWarning('Saved data could not be opened. It has been left untouched. Download the stored data for recovery. '+error.message); $('recover').hidden=false; }
+  }
+  try { const id=sessionStorage.getItem(SESSION_KEY); if (!readBlocked && store.families.some(f=>f.id===id)) activeId=id; } catch { /* Tab restore is optional. */ }
+}
+function rememberSession() { try { if(activeId) sessionStorage.setItem(SESSION_KEY,activeId); else sessionStorage.removeItem(SESSION_KEY); } catch { /* Local family data still works. */ } }
+function setSaveStatus() {
+  const bad=unavailable || unsaved || readBlocked;
+  $('save-status').textContent=bad?'Not saved — download a backup':'Saved in this browser';
+  $('save-status').classList.toggle('error',bad);
+}
+function announce(message) { $('notice').textContent=message; }
+// Re-read before every mutation: another tab may have updated the complete family registry.
+function prepareChange() {
+  if(readBlocked) return false;
+  if(unavailable) return true;
+  let raw;
+  try { raw=localStorage.getItem(STORAGE_KEY); }
+  catch { unavailable=true; storageWarning('Storage is unavailable. Your current changes remain on this page. Download a backup before leaving.'); setSaveStatus(); return true; }
+  if(raw!==snapshot) { syncExternal(raw); announce('The tracker changed in another tab. The latest saved data is shown; please repeat your last action.'); return false; }
+  return true;
+}
+function save() {
+  store.revision=uid();
+  if(!unavailable && !readBlocked) {
+    try { const raw=JSON.stringify(store); localStorage.setItem(STORAGE_KEY,raw); snapshot=raw; unsaved=false; }
+    catch { unsaved=true; storageWarning('Your latest changes could not be saved in this browser. Free up site storage, then make another edit to retry, or download a JSON backup now.'); }
+  } else unsaved=true;
+  if(!unsaved && !unavailable && !readBlocked) $('storage-alert').hidden=true;
+  setSaveStatus();
+}
+function syncExternal(raw) {
+  if(raw===snapshot) return;
+  // Never discard an unsaved local edit when another tab writes.
+  if(unsaved) { readBlocked=true; storageWarning('Another tab changed the tracker while this page had unsaved edits. Download your JSON backup, then reload to use the other tab’s saved version. Editing is paused.'); render(); return; }
+  try {
+    if(raw===null) fail('The saved tracker was removed in another tab.');
+    const next=decodeStore(raw); store=next; snapshot=raw;
+    if(!family()) {activeId=null;rememberSession();}
+    render(); announce('Updated with changes saved in another tab.');
+  } catch(error) {
+    readBlocked=true; storageWarning(error.message+' Existing data will not be overwritten. Back up any open family and reload after resolving this.'); $('recover').hidden=raw===null; render();
+  }
+}
+function editable(value, attributes, multiline=false) {
+  return multiline?`<textarea class="editable-screen${attributes.includes('data-field="name"')?' name-input':''}" ${attributes}>${esc(value)}</textarea><div class="print-value">${esc(value)}</div>`:`<input class="editable-screen${attributes.includes('data-field="name"')?' name-input':''}" value="${esc(value)}" ${attributes}><span class="print-value">${esc(value)}</span>`;
+}
+function starButton(active,attrs,label) { return `<button type="button" class="star" aria-pressed="${active}" aria-label="${esc(label)}" ${attrs}>${active?'★':'☆'}</button>`; }
+function childMarkup(c,index) {
+  const cid=esc(c.id);
+  return `<article class="child-panel" id="child-${cid}" data-child="${cid}" aria-label="Child tracker ${index+1}">
+    <div class="child-head"><span class="avatar" aria-hidden="true">${['🌟','🌱','🌈','🦋','🚀'][index%5]}</span><div class="child-identity field"><label for="name-${cid}">CHILD’S NAME</label>${editable(c.name,`id="name-${cid}" data-field="name" maxlength="120" placeholder="Child’s name"`)}</div><span class="child-score" data-score>0 ★ this week</span><button class="text-button danger no-print" data-action="delete-child">Remove child</button></div>
+    <section class="section"><div class="section-title"><span class="step">01</span><div><h3>Daily work & habits</h3><p>A little effort, a little star. Tap a star for each completed habit.</p></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable weekly habits for child ${index+1}"><table><caption class="sr-only">Weekly habits, Monday through Sunday. Each completed habit earns one star.</caption><thead><tr><th scope="col">Task / Habit</th>${DAYS.map(d=>`<th scope="col"><abbr title="${d}">${d.slice(0,3)}</abbr></th>`).join('')}<th scope="col">Row Total ★</th></tr></thead><tbody>${c.tasks.map((t,ti)=>`<tr data-task="${esc(t.id)}"><td><div class="task-edit">${editable(t.name,`data-field="task-name" aria-label="Task ${ti+1} name" maxlength="200" placeholder="Name this habit"`)}<button class="delete-task" data-action="delete-task" aria-label="Delete task ${ti+1}">×</button></div></td>${DAYS.map((d,di)=>`<td>${starButton(t.stars[di],`data-action="task-star" data-day="${di}"`,`${d}: ${t.name || 'Task '+(ti+1)}`)}</td>`).join('')}<td class="row-total" data-row-total>${t.stars.filter(Boolean).length}</td></tr>`).join('')}</tbody></table></div><button class="soft add-task" data-action="add-task">+ Add Task</button></section>
+    <section class="section"><div class="section-title"><span class="step">02</span><div><h3>Appreciation & kindness</h3><p>Notice the good. Write a shoutout and give a bonus star for a kind moment.</p></div></div><div class="appreciations">${c.notes.map((n,di)=>`<div class="note-card"><div class="note-head"><label for="note-${cid}-${di}">${DAYS[di]}<span class="bonus-label">Kindness bonus</span></label>${starButton(n.bonus,`data-action="bonus-star" data-day="${di}"`,`${DAYS[di]} kindness bonus star`)}</div>${editable(n.text,`id="note-${cid}-${di}" data-field="note" data-day="${di}" maxlength="4000" placeholder="A kind moment worth remembering…"`,true)}</div>`).join('')}</div></section>
+    <section class="section"><div class="section-title"><span class="step">03</span><div><h3>Weekly rewards & milestones</h3><p>Something to look forward to. Every star is a step closer.</p></div></div><div class="progress-meta"><strong data-progress-text></strong><span data-progress-percent></span></div><div class="progress-track" role="progressbar" aria-label="Weekly stars" aria-valuemin="0"><div class="progress-fill"></div></div><div class="rewards">${c.rewards.map((r,ri)=>`<div class="reward" data-reward="${ri}"><div class="reward-top"><span class="reward-icon" aria-hidden="true">${['🎬','🍦','🎁'][ri]}</span><span class="reward-status">Keep going</span></div><label class="threshold">${editable(r.threshold,`data-field="threshold" data-tier="${ri}" type="text" inputmode="numeric" maxlength="10" aria-label="Milestone ${ri+1} star threshold"`)}<span>stars</span></label><div class="field"><label for="reward-${cid}-${ri}" class="sr-only">Milestone ${ri+1} reward</label>${editable(r.description,`id="reward-${cid}-${ri}" data-field="reward" data-tier="${ri}" maxlength="1000" placeholder="Choose a reward…"`,true)}</div><p class="reward-hint"></p></div>`).join('')}</div></section>
+  </article>`;
+}
+function updateStats() {
+  const f=family(); if(!f)return;
+  const total=f.children.reduce((sum,c)=>sum+score(c),0);
+  $('family-total').textContent=total+' ★';
+  $('print-summary').textContent=`Week of ${f.week} · ${total} family stars`;
+  $('child-nav').replaceChildren(...f.children.map((c,i)=>{const a=document.createElement('a');a.href='#child-'+c.id;a.textContent=c.name.trim()||'Child '+(i+1);return a;}));
+  f.children.forEach((c,i)=>{
+    const panel=$('child-'+c.id); const stars=score(c), max=c.tasks.length*7+7, percent=Math.round(stars/max*100);
+    panel.setAttribute('aria-label',(c.name.trim()||'Child '+(i+1))+' tracker');
+    panel.querySelector('[data-score]').textContent=stars+' ★ this week';
+    panel.querySelector('[data-progress-text]').textContent=`${stars} of ${max} possible stars`;
+    panel.querySelector('[data-progress-percent]').textContent=percent+'%';
+    const progress=panel.querySelector('[role=progressbar]'); progress.setAttribute('aria-valuenow',stars);progress.setAttribute('aria-valuemax',max);progress.querySelector('.progress-fill').style.width=percent+'%';
+    c.rewards.forEach((r,ri)=>{
+      const card=panel.querySelector(`[data-reward="${ri}"]`), target=thresholdValue(r), unlocked=target!==null && stars>=target;
+      card.classList.toggle('unlocked',unlocked);card.querySelector('.reward-status').textContent=unlocked?'✓ Unlocked!':'Keep going';
+      card.querySelector('input').setAttribute('aria-invalid',target===null?'true':'false');
+      card.querySelector('.reward-hint').textContent=target===null?'Enter a whole number from 1 to 10,000.':target>max?'Add more habits or lower this goal to reach it.':unlocked?'You did it! Time to celebrate.':`${target-stars} more ${target-stars===1?'star':'stars'} to go`;
+    });
+    c.tasks.forEach((t,ti)=>{const row=panel.querySelector(`[data-task="${t.id}"]`); row.querySelector('[data-row-total]').textContent=t.stars.filter(Boolean).length;row.querySelectorAll('[data-action="task-star"]').forEach((b,di)=>b.setAttribute('aria-label',`${DAYS[di]}: ${t.name || 'Task '+(ti+1)}`));});
+  });
+}
+function render() {
+  const f=family(), open=!!f;
+  $('access').hidden=open;$('workspace').hidden=!open;$('lock').hidden=!open;$('family-bank').hidden=!open;$('backup').hidden=!open;
+  $('access-submit').disabled=readBlocked;
+  if(open) {
+    $('week').value=f.week;$('children').innerHTML=f.children.map(childMarkup).join('');$('empty-family').hidden=f.children.length!==0;
+    $('workspace').querySelectorAll('input,textarea,button').forEach(e=>e.disabled=readBlocked);
+    $('add-child').disabled=readBlocked || f.children.length>=30;
+    $('children').querySelectorAll('[data-action="add-task"]').forEach((b,i)=>b.disabled=readBlocked || f.children[i].tasks.length>=100);
+    // Printing remains available when edits are paused.
+    $('print').disabled=false;updateStats();
+  } else {$('children').replaceChildren();$('child-nav').replaceChildren();}
+  setSaveStatus();
+}
+function setMode(next) {
+  mode=next;pendingRestore=null;$('access-form').reset();$('access-error').textContent='';
+  const create=mode==='create';$('open-tab').setAttribute('aria-pressed',!create);$('create-tab').setAttribute('aria-pressed',create);
+  $('confirm-field').hidden=!create;$('confirm-code').required=create;
+  $('access-title').textContent=create?'Let’s grow some good habits.':'Welcome back, star team.';
+  $('access-description').textContent=create?'Choose a parent code for a new family on this browser. Add all your little stars on one page.':'Enter your parent code to open the family saved in this browser.';
+  $('access-submit').textContent=create?'Create my family →':'Open my family →';
+}
+$('open-tab').addEventListener('click',()=>setMode('open'));
+$('create-tab').addEventListener('click',()=>setMode('create'));
+$('access-form').addEventListener('submit',event=>{
+  event.preventDefault(); if(!prepareChange())return;
+  const code=$('parent-code').value; if(!isValidCode(code))return;
+  const existing=store.families.find(f=>f.code===code);
+  if(mode==='open') {
+    if(!existing){$('access-error').textContent='No family matches this code in this browser. Try again, restore a backup, or choose Create family.';return;}
+    activeId=existing.id;
+  } else {
+    if(code!==$('confirm-code').value){$('access-error').textContent='The codes do not match. Please try again.';return;}
+    if(existing){$('access-error').textContent='That code already belongs to a saved family. Choose Open family or use a different code.';return;}
+    if(store.families.length>=30){$('access-error').textContent='This browser has reached the limit of 30 families.';return;}
+    const f=pendingRestore?clone(pendingRestore):{id:uid(),week:thisMonday(),children:[newChild()]};
+    f.id=uid();f.code=code;store.families.push(f);activeId=f.id;save();pendingRestore=null;
+  }
+  rememberSession();$('access-form').reset();$('access-error').textContent='';announce('');render();
+  if(mode==='create') $('children').querySelector('[data-field=name]')?.focus();
+});
+$('lock').addEventListener('click',()=>{
+  if((unsaved || unavailable) && !confirm('Some changes are not saved. Download a backup before closing this page. Lock this family anyway?'))return;
+  clearCelebration();activeId=null;rememberSession();setMode('open');announce('');render();$('parent-code').focus();
+});
+function addChild() {if(!prepareChange() || !family())return;const f=family();if(f.children.length>=30)return;f.children.push(newChild());save();render();$('children').lastElementChild.querySelector('[data-field=name]').focus();}
+$('add-child').addEventListener('click',addChild);$('empty-add-child').addEventListener('click',addChild);
+$('week').addEventListener('change',event=>{if(!validDate(event.target.value)){event.target.value=family().week;announce('Please choose a valid week date.');return;}if(!prepareChange() || !family())return;family().week=event.target.value;save();updateStats();});
+$('reset-week').addEventListener('click',()=>{
+  if(!prepareChange() || !family())return;
+  if(!confirm('Start a new week for the whole family? This clears every child’s earned stars and appreciation notes. Names, habits, and rewards stay. Back up first if you want to keep this week.'))return;
+  if(!prepareChange() || !family())return;
+  const f=family(), date=new Date(f.week+'T12:00:00');date.setDate(date.getDate()+7);const next=localDate(date);
+  if(!validDate(next)){announce('Choose an earlier week date before starting a new week.');return;}
+  clearCelebration();f.week=next;f.children.forEach(c=>{c.tasks.forEach(t=>t.stars.fill(false));c.notes.forEach(n=>{n.text='';n.bonus=false;});});save();render();announce('A fresh week, full of possibilities. Your family’s habits and rewards are ready.');
+});
+$('print').addEventListener('click',()=>window.print());
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const EFFECTS = ['confetti','stars','balloons','rockets','ribbons','hearts'];
+const CHEERS = {
+  task:['Fantastic finish! You did it! ★','Look at you go, superstar! ★','High five! Your effort is shining! ★','One more win for team you! ★','Amazing effort. Keep growing! ★','You made it happen! Hooray! ★'],
+  bonus:['Your kindness makes a difference! ♥','A kind heart deserves a big cheer! ♥','That was wonderfully thoughtful! ♥','You made someone’s day brighter! ♥'],
+  added:['A new adventure! You’ve got this! ★','Ready, set, grow! A new habit awaits! ★','Big dreams start with little steps! ★','New habit, new chance to shine! ★']
+};
+const celebrationBags = new Map(), lastCelebrations = new Map();
+let particleTimer;
+// Shuffle bags provide all variants before recycling and avoid repeats at the boundary.
+function nextSurprise(key,choices) {
+  let bag=celebrationBags.get(key);
+  if(!bag?.length) {
+    bag=[...choices];
+    for(let i=bag.length-1;i>0;i--) {const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}
+    if(bag.length>1 && bag[bag.length-1]===lastCelebrations.get(key)) [bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];
+    celebrationBags.set(key,bag);
+  }
+  const choice=bag.pop();lastCelebrations.set(key,choice);return choice;
+}
+function clearParticles() {
+  clearTimeout(particleTimer);$('confetti').replaceChildren();delete $('confetti').dataset.effect;
+  document.querySelectorAll('.score-cheer').forEach(element=>element.classList.remove('score-cheer'));
+}
+function clearCelebration() {
+  clearParticles();clearTimeout(toastTimer);$('toast').hidden=true;$('toast').classList.remove('cheering','milestone');
+}
+motionPreference.addEventListener?.('change',event=>{if(event.matches)clearParticles();});
+function celebration(c,{kind='task',earned=[],anchor=null}={}) {
+  clearCelebration();
+  const name=c.name.trim()||'Little star';
+  const praise=nextSurprise('praise-'+kind,CHEERS[kind]);
+  $('toast').textContent=earned.length ? `${name}, ${earned.length===1?'a reward unlocked':earned.length+' rewards unlocked'}! Amazing effort! ★` : `${name}, ${praise}`;
+  $('toast').classList.toggle('milestone',earned.length>0);$('toast').hidden=false;
+  // Keep a static, varied encouragement message when motion is reduced.
+  if(motionPreference.matches) {toastTimer=setTimeout(clearCelebration,3200);return;}
+  void $('toast').offsetWidth;$('toast').classList.add('cheering');
+  const badge=$('child-'+c.id)?.querySelector('[data-score]');badge?.classList.add('score-cheer');
+  const effect=nextSurprise('effect',EFFECTS), layer=$('confetti');layer.dataset.effect=effect;
+  const rect=anchor?.getBoundingClientRect();
+  const origin={x:rect?Math.max(25,Math.min(innerWidth-25,rect.left+rect.width/2)):innerWidth/2,y:rect?Math.max(60,Math.min(innerHeight-35,rect.top+rect.height/2)):innerHeight*.55};
+  const colors=['#a77bdd','#f1bb36','#70bfa0','#ee8eac','#6ab9df','#e9a76b'];
+  const count=effect==='rockets'?(earned.length?7:4):effect==='balloons'?14:earned.length?44:28;
+  const particles=Array.from({length:count},(_,i)=>{
+    const piece=document.createElement('i');piece.className='party-particle party-'+effect;
+    const angle=i/count*Math.PI*2, distance=85+Math.random()*170;
+    let x=Math.random()*100+'vw',y='-25px',dx=(Math.random()-.5)*220,dy=0,size=18+Math.random()*20;
+    if(effect==='stars') {x=origin.x+'px';y=origin.y+'px';dx=Math.cos(angle)*distance;dy=Math.sin(angle)*distance-55;piece.textContent=i%3?'★':'✦';}
+    if(effect==='hearts') {x=origin.x+(Math.random()-.5)*90+'px';y=origin.y+'px';dx=(Math.random()-.5)*310;dy=-160-Math.random()*240;piece.textContent=i%3?'♥':'✧';}
+    if(effect==='balloons') {y='105vh';size=25+Math.random()*24;}
+    if(effect==='rockets') {x=(15+(i+.5)/count*70)+'vw';y='105vh';size=42+Math.random()*20;dx=(Math.random()-.5)*100;piece.textContent='🚀';}
+    if(effect==='ribbons')size=22+Math.random()*38;
+    const values={x,y,dx:dx+'px',dy:dy+'px',sway:(Math.random()-.5)*150+'px',size:size+'px',spin:(Math.random()>.5?1:-1)*(180+Math.random()*540)+'deg',color:colors[i%colors.length],delay:Math.random()*.3+'s',duration:(effect==='stars'?1.25:effect==='rockets'?1.8:2.1)+Math.random()*.4+'s'};
+    for(const [key,value] of Object.entries(values))piece.style.setProperty('--'+key,value);
+    piece.addEventListener('animationend',()=>piece.remove(),{once:true});return piece;
+  });
+  layer.replaceChildren(...particles);
+  // One bounded layer and a timeout also clean up if animations are interrupted.
+  particleTimer=setTimeout(clearParticles,3000);toastTimer=setTimeout(clearCelebration,earned.length?3800:3200);
+}
+$('children').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-action]');if(!button || !prepareChange())return;
+  const f=family(), panel=button.closest('[data-child]'), c=f?.children.find(c=>c.id===panel.dataset.child);if(!c)return;
+  const taskId=button.closest('[data-task]')?.dataset.task, task=c.tasks.find(t=>t.id===taskId), day=Number(button.dataset.day), action=button.dataset.action;
+  if(action==='delete-child') {
+    if(!confirm(`Remove ${c.name.trim()||'this child'} and all their tasks, stars, notes, and rewards?`))return;
+    if(!prepareChange())return;f.children=f.children.filter(child=>child.id!==c.id);save();render();return;
+  }
+  if(action==='add-task') {if(c.tasks.length>=100)return;const t={id:uid(),name:'',stars:Array(7).fill(false)};c.tasks.push(t);save();render();const input=$(`child-${c.id}`).querySelector(`[data-task="${t.id}"] input`);input.focus();celebration(c,{kind:'added',anchor:input});return;}
+  if(action==='delete-task') {
+    if(!task)return;if(task.stars.some(Boolean) && !confirm('Delete this habit and its earned stars?'))return;
+    if(!prepareChange())return;c.tasks=c.tasks.filter(t=>t.id!==task.id);save();render();return;
+  }
+  const before=score(c);let active;
+  if(action==='task-star' && task){active=task.stars[day]=!task.stars[day];}
+  else if(action==='bonus-star'){active=c.notes[day].bonus=!c.notes[day].bonus;}
+  else return;
+  button.setAttribute('aria-pressed',active);button.textContent=active?'★':'☆';button.classList.remove('popped');if(active){void button.offsetWidth;button.classList.add('popped');}
+  save();updateStats();const after=score(c);if(after>before)celebration(c,{kind:action==='bonus-star'?'bonus':'task',anchor:button,earned:c.rewards.filter(r=>{const target=thresholdValue(r);return target!==null && before<target && after>=target;})});else clearCelebration();
+});
+$('children').addEventListener('input',event=>{
+  const input=event.target, field=input.dataset.field;if(!field || !prepareChange())return;
+  const c=family()?.children.find(c=>c.id===input.closest('[data-child]').dataset.child);if(!c)return;
+  if(field==='name')c.name=input.value;
+  else if(field==='task-name')c.tasks.find(t=>t.id===input.closest('[data-task]').dataset.task).name=input.value;
+  else if(field==='note')c.notes[Number(input.dataset.day)].text=input.value;
+  else if(field==='threshold')c.rewards[Number(input.dataset.tier)].threshold=input.value;
+  else if(field==='reward')c.rewards[Number(input.dataset.tier)].description=input.value;
+  if(input.nextElementSibling?.classList.contains('print-value'))input.nextElementSibling.textContent=input.value;
+  save();updateStats();
+});
+function download(content,name) {
+  const url=URL.createObjectURL(new Blob([content],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('backup').addEventListener('click',()=>{
+  if(!family())return;const exported=clone(family());delete exported.code;
+  download(JSON.stringify({app:'little-stars',schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),family:exported},null,2),`little-stars-${exported.week}.json`);
+});
+$('recover').addEventListener('click',()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(raw!==null)download(raw,'little-stars-storage-recovery.json');else announce('No stored data is available to download.');}catch{announce('The browser is blocking access to stored data.');}});
+$('restore').addEventListener('click',()=>{if(readBlocked){announce('Resolve the saved-data issue before restoring. Download the stored data first to preserve it.');return;}$('restore-file').value='';$('restore-file').click();});
+$('restore-file').addEventListener('change',async event=>{
+  const file=event.target.files[0];if(!file)return;
+  try {
+    if(file.size>5*1024*1024)fail('Choose a backup smaller than 5 MB.');
+    const imported=JSON.parse(await file.text());
+    if(imported?.app!=='little-stars' || imported.schemaVersion!==SCHEMA_VERSION)fail('Choose a supported Little Stars family backup.');
+    const restored=validateFamily(imported.family,false);delete restored.code;
+    if(!prepareChange())return;
+    const f=family();
+    if(f) {
+      if(!confirm('Replace this family’s week, children, tasks, stars, notes, and rewards with the backup? The current parent code will stay. Other families will not change.'))return;
+      if(!prepareChange())return;
+      store.families[store.families.findIndex(item=>item.id===f.id)]={...clone(restored),id:f.id,code:f.code};save();render();announce('Family backup restored.');
+    } else {
+      setMode('create');pendingRestore=clone(restored);$('access-title').textContent='Your family backup is ready.';$('access-description').textContent='Choose and confirm a new parent code to save this backup as a family in this browser.';announce('Backup checked. Create a family below to finish restoring it.');$('parent-code').focus();
+    }
+  } catch(error) {announce('Backup was not restored. '+error.message);}
+});
+window.addEventListener('storage',event=>{if(event.key===STORAGE_KEY || event.key===null) {try {syncExternal(localStorage.getItem(STORAGE_KEY));}catch{storageWarning('Storage cannot be read. Download a backup of this page before leaving.');}}});
+window.addEventListener('beforeunload',event=>{if((unsaved || unavailable) && store.families.length){event.preventDefault();event.returnValue='';}});
+load();render();
+})();
+</script>
+</body>
+</html>
