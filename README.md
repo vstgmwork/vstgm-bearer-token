@@ -15,50 +15,72 @@ Only the `/consent` page loads the local `/utag.js` wrapper.
 ## Little Stars kids tracker
 
 Open `/kids-tracker/` after `npm start`, or open `public/kids-tracker/index.html`
-by itself. The tracker is one self-contained HTML file with no external assets
-or dependencies. The homepage links to it under Utilities.
+by itself. This is a single self-contained HTML file with embedded CSS and vanilla
+JavaScript. The homepage links to it under Utilities.
 
-Choose **Create family**, enter and confirm a case-sensitive parent code of
-6–32 letters or numbers, then add children. Every child appears on the same page with their own habits, daily
-kindness notes, earned stars, and editable rewards. **Start New Week** confirms
-before clearing the whole family's stars and notes and advancing the shared
-week date seven days. Names, tasks, and rewards stay. **Export / Print** opens
-the browser print dialog, which also supports Save as PDF.
+Create a family using a case-sensitive code of 6–32 letters or numbers. Existing
+six-digit codes still work. Add children with a name and one of eight colours.
+Every active child has a coloured column in the same shared work grid. Work items
+are rows. Choose a date using the five tabs: two dates before today, today, and
+two dates after today. Only today and the previous two dates can be updated;
+future dates and earlier history are read-only. New children and work appear
+from their creation date onward.
 
-Completing a habit, awarding a kindness star, or adding a task triggers a short
-celebration. Six effects (confetti, starbursts, balloons, rockets, rainbow ribbons,
-and hearts) are shuffled so each appears before the set repeats, with no adjacent
-repeats. Encouragement messages vary too. Milestones get a special reward message.
-Effects do not block tapping or typing and respect the browser's reduced-motion
-preference, which shows static encouragement instead. Undoing a star does not
-celebrate, and loading saved data never replays an effect.
+Use **Name / colour** or a work item's **Edit** button to change details. Name
+and colour changes take effect from today; dated labels preserve earlier views.
+Archiving keeps completion records. Work or children archived today remain
+visible on dates with earned stars, labelled Archived, so totals stay explainable.
+There is no weekly reset: records are retained automatically.
 
-### Saving and site updates
+**History** offers week/month navigation, child filtering, daily breakdowns,
+and a date picker to open any earlier day. Recognition uses Monday–Sunday weeks
+and calendar months in the browser's local time. The self-contained, script-free
+iframe shows the best kid of the last completed week and month, counting completed
+work. Ties share recognition; zero completions gives no winner. Permitted recent
+corrections recalculate results. Current periods show as in progress in History.
+Date windows and recognition refresh on opening, focus, and local date rollover.
 
-- Data saves immediately in this browser's `localStorage` under the permanent
-  key `little-stars.family-tracker`. Different browser profiles and devices
-  have independent data. Multiple local families can use different codes.
-  Existing six-digit codes continue working without changes or a data reset.
+Completing work or adding a shared task triggers varied encouragement and one
+of six shuffled effects: confetti, stars, balloons, rockets, ribbons, and hearts.
+Effects do not intercept input, do not repeat consecutively, clean themselves up,
+and honour reduced-motion settings. Undoing a star or loading history does not
+celebrate.
+
+**Export / Print** prints the selected daily grid or history view, including
+recognition. Daily grids with many children are split into groups of six for
+printing. The browser's print dialog also supports saving PDF.
+
+### Saving, backups, and upgrades
+
+- Keep the `little-stars.family-tracker` localStorage key permanent. Schema
+  version 2 stores dated completions, child/work lifetimes, and dated labels.
+  Different browser profiles and devices have independent data. Multiple local
+  families can use different codes.
 - The parent code is a convenience gate, not authentication or encryption.
-  Site scripts and someone with access to the browser's storage can read data.
-  It does not retrieve data from another device. An unlocked family is remembered
-  in the current tab's `sessionStorage`; use **Lock / Switch family** to close it.
-- Choreo redeployments retain data if the protocol, hostname, port, and storage
-  key stay the same. Do not call `localStorage.clear()` on startup or change the
-  key for an application release. A domain change requires JSON transfer.
-- The stored document has `schemaVersion: 1`. Add explicit migrations in
-  `decodeStore` for future schema changes. Unsupported or corrupt data is left
-  untouched, and the page offers a raw recovery download rather than resetting it.
-- Blocked storage or failed writes show a warning; unsaved changes remain in
-  memory and can be backed up. A second tab's changes refresh the view. If local
-  edits could not be saved, a conflicting external update pauses editing so a
-  JSON backup can be taken before reloading.
-- Clearing site data and private browsing may remove data. Persistence for
-  `file:` URLs varies by browser; use the hosted HTTPS page for regular use.
+  Site scripts and someone with access to browser storage can read data. An
+  unlocked family is remembered in the current tab's sessionStorage; use
+  **Lock / Switch family** to close it.
+- Choreo redeployments retain data when protocol, hostname, port, and storage key
+  stay the same. Do not clear storage or change the key for a release. A domain
+  change requires JSON transfer. Clearing browser data and private browsing may
+  remove data. Storage for directly opened `file:` URLs depends on the browser.
+- Version-1 stores upgrade automatically. Their Monday–Sunday stars map to the
+  Monday of the calendar week containing the saved Week Of date. Matching work
+  names merge across children; repeated names within a child and unnamed tasks
+  stay distinct. All earned work stars are kept. Original family details,
+  appreciation notes, and reward settings remain in `legacyV1` backup data;
+  kindness bonus stars do not count as completed work.
+- Conversion is validated before an atomic write. Failed migrations and corrupt
+  or unsupported records do not overwrite the original stored string; download
+  stored data for recovery, resolve storage problems, and reload. No history
+  erased by the old weekly reset can be recovered.
+- Failed saves show a warning and allow a JSON backup of in-memory edits. Cross-tab
+  changes refresh the page state; conflicting unsaved edits pause editing so a
+  backup can be downloaded before reloading. Records are never pruned silently.
 
-**Backup JSON** downloads the open family's complete current state, excluding
-the parent code. **Restore JSON** validates the file before replacing an open
-family, with confirmation. From the access screen it creates a new local family
-with a newly chosen code. Back up before resetting a week if you want history;
-the app stores the current week only. Browser print/PDF is a readable record,
-while JSON is the transferable backup.
+**Backup JSON** exports the open family's full history and legacy data, excluding
+the parent code. **Restore JSON** validates version-1 or version-2 family backups
+before replacing an open family, with confirmation. From the access screen it
+restores into a new family with a new parent code. Exported history is version 2;
+older tracker code cannot open it. Back up regularly, especially before replacing
+a family or moving to another browser or device.
