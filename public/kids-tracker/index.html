@@ -29,6 +29,7 @@
 @keyframes cheer-in{from{opacity:0;transform:translate(-50%,15px) scale(.85)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @keyframes score-cheer{40%{transform:scale(1.12) rotate(-3deg)}75%{transform:scale(.97) rotate(2deg)}}
 
+.repeat-option{display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--lilac);border-radius:14px;cursor:pointer}.repeat-option input{width:24px;height:24px;min-height:24px;padding:0;margin:3px 0 0;flex-shrink:0;accent-color:var(--purple)}.repeat-option strong{display:block;font-size:.95rem}.repeat-option small{display:block;margin-top:4px;font-size:.78rem;font-weight:400;color:var(--muted)}
 @media(max-width:850px){.shell{width:calc(100% - 32px)}.top-label{display:none}.hero{padding-top:28px}.toolbar{padding:14px}.toolbar .save{width:100%;order:3}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}th.work-head{width:210px}}
 @media(max-width:550px){.shell{width:calc(100% - 24px)}.topbar .shell{min-height:70px}.brand{font-size:1.05rem}.brand-icon{width:34px;height:34px}.hero{gap:12px;align-items:flex-start}.hero h1{font-size:2.1rem}.hero p{font-size:.8rem}.star-bank{min-width:100px;padding:12px 9px;margin-top:24px;border-radius:19px}.star-bank strong{font-size:1.9rem}.star-bank span{font-size:.66rem}.toolbar{gap:8px}.toolbar .view-tabs{width:100%}.view-tabs button{flex:1}.toolbar>button{flex:1;padding:9px;font-size:.8rem}.toolbar .spacer{display:none}.date-tabs{gap:6px}.date-tabs button{padding:10px 3px}.date-tabs .date{font-size:.85rem}.date-tabs .date-tag{font-size:.6rem}.daily-heading{gap:8px}.daily-heading h2{font-size:1.12rem}th.work-head{width:155px}th,td{padding:10px 7px}.work-label{flex-wrap:wrap}.work-label .edit-label{font-size:.65rem}.gate{padding:22px}.history-controls .field{min-width:120px}.recognition-cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.confetti{display:none}}
@@ -61,7 +62,7 @@
   <section class="recognition-section" aria-labelledby="recognition-title"><div class="panel-heading"><div><span class="eyebrow">A round of applause</span><h2 id="recognition-title">Our family stars</h2><p class="subtext">Best kid of the last completed week and month. Most completed work wins; ties share the cheer.</p></div></div><iframe id="recognition-frame" class="recognition-frame" title="Best kid of the week and month" sandbox="allow-same-origin"></iframe></section>
 </div>
 </main>
-<dialog id="editor" aria-labelledby="editor-title"><form id="editor-form"><h2 id="editor-title"></h2><p id="editor-hint" class="subtext"></p><div class="field"><label id="editor-name-label" for="editor-name">Name</label><input id="editor-name" required maxlength="120" autocomplete="off"></div><div id="colour-field"><p id="colour-label"><strong>Choose a colour</strong></p><div id="colour-options" class="swatches" role="radiogroup" aria-labelledby="colour-label"></div><input id="child-colour" type="hidden"></div><p id="editor-error" class="danger" role="alert"></p><div class="actions"><button id="archive-item" class="text-button danger" type="button" hidden>Archive</button><button id="editor-cancel" type="button">Cancel</button><button class="primary" type="submit">Save</button></div></form></dialog>
+<dialog id="editor" aria-labelledby="editor-title"><form id="editor-form"><h2 id="editor-title"></h2><p id="editor-hint" class="subtext"></p><div class="field"><label id="editor-name-label" for="editor-name">Name</label><input id="editor-name" required maxlength="120" autocomplete="off"></div><div id="repeat-field" class="field" hidden><label class="repeat-option" for="repeat-daily"><input id="repeat-daily" type="checkbox" aria-describedby="repeat-help"><span><strong>Repeat daily</strong><small id="repeat-help">Off: only the date added. On: that date and following dates. Changes to existing work apply from today.</small></span></label></div><div id="colour-field"><p id="colour-label"><strong>Choose a colour</strong></p><div id="colour-options" class="swatches" role="radiogroup" aria-labelledby="colour-label"></div><input id="child-colour" type="hidden"></div><p id="editor-error" class="danger" role="alert"></p><div class="actions"><button id="archive-item" class="text-button danger" type="button" hidden>Archive</button><button id="editor-cancel" type="button">Cancel</button><button class="primary" type="submit">Save</button></div></form></dialog>
 <div id="print-content" class="print-only"></div>
 <footer class="footer"><div class="shell"><div class="footer-row"><div><strong>Small wins. So much to celebrate.</strong><div class="subtext">Made for your family’s everyday magic.</div></div><div class="footer-actions"><button id="backup" class="text-button" hidden>↓ Backup JSON</button><button id="restore" class="text-button">↑ Restore JSON</button><button id="recover" class="text-button" hidden>Download stored data</button></div></div><small>Saved on this browser, on this device. Refreshes and site updates keep your data when the site address stays the same. Clearing site data or using private browsing may remove it. Other browsers and devices have separate trackers. Local HTML file storage depends on your browser. Back up regularly; the code does not encrypt your data.</small><input id="restore-file" type="file" accept="application/json,.json" hidden></div></footer>
 <div id="confetti" class="confetti" aria-hidden="true"></div><div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -69,8 +70,8 @@
 <script>
 (() => {
 'use strict';
-// This key stays permanent across deployments. Version 1 is migrated atomically below.
-const STORAGE_KEY='little-stars.family-tracker', SESSION_KEY='little-stars.active-family', SCHEMA_VERSION=2;
+// This key stays permanent across deployments. Older versions are migrated atomically below.
+const STORAGE_KEY='little-stars.family-tracker', SESSION_KEY='little-stars.active-family', SCHEMA_VERSION=3;
 const PALETTE=[['Lavender','#eee5ff'],['Mint','#ddf4e7'],['Peach','#ffe7d5'],['Sky','#dfefff'],['Rose','#ffe1ea'],['Lemon','#fff2c9'],['Aqua','#d9f4f3'],['Lilac','#f2e1f5']];
 const DEFAULT_TASKS=['Make bed & tidy room','Brush teeth (morning & night)','Homework / Reading (20 mins)','Put away toys / backpack','Help with a family chore'];
 const $=id=>document.getElementById(id);
@@ -107,7 +108,18 @@ const currentLabel=entity=>entity.labels[entity.labels.length-1];
 const labelAt=(entity,date)=>{for(let i=entity.labels.length-1;i>=0;i--)if(entity.labels[i].date<=date)return entity.labels[i];return entity.labels[0];};
 const activeOn=(entity,date)=>entity.createdOn<=date&&(!entity.archivedOn||date<entity.archivedOn);
 const editableDate=date=>validDate(date)&&date>=shift(today(),-2)&&date<=today();
-function newTask(name){return {id:uid(),createdOn:today(),archivedOn:null,labels:[{date:today(),name}]};}
+// Starter habits are explicitly daily. Work added through the form is one-time by default.
+function newTask(name){return {id:uid(),createdOn:today(),archivedOn:null,labels:[{date:today(),name}],schedule:[{date:today(),repeatDaily:true}]};}
+function scheduleAt(task,date){for(let i=task.schedule.length-1;i>=0;i--)if(task.schedule[i].date<=date)return task.schedule[i];return null;}
+function scheduledOn(task,date){const setting=scheduleAt(task,date);return activeOn(task,date)&&!!setting&&(setting.repeatDaily||setting.date===date);}
+function setRepetition(task,repeatDaily){
+  const date=today(),previous=scheduleAt(task,date);
+  // Renaming alone must not reschedule a one-time item or create schedule history.
+  if(previous?.repeatDaily===repeatDaily)return;
+  const setting={date,repeatDaily},index=task.schedule.findIndex(s=>s.date===date);
+  if(index<0){task.schedule.push(setting);task.schedule.sort((a,b)=>a.date.localeCompare(b.date));}else task.schedule[index]=setting;
+}
+
 function validateLegacyFamily(f,withCode=true) {
   if(!f||!validId(f.id)||!validDate(f.week)||(withCode&&!isValidCode(f.code))||!checkIds(f.children)||f.children.length>30)fail('Invalid version-1 family.');
   for(const c of f.children){
@@ -133,7 +145,7 @@ function migrateFamily(original,withCode=true) {
       // Match shared names across children, but keep repeated or unnamed work distinct.
       const key=normalized?JSON.stringify([normalized,occurrence]):JSON.stringify(['unnamed',c.id,t.id]);
       let task=workMap.get(key);
-      if(!task){task={id:uid(),createdOn,archivedOn:null,labels:[{date:createdOn,name:t.name}]};workMap.set(key,task);f.tasks.push(task);}
+      if(!task){task={id:uid(),createdOn,archivedOn:null,labels:[{date:createdOn,name:t.name}],schedule:[{date:createdOn,repeatDaily:true}]};workMap.set(key,task);f.tasks.push(task);}
       t.stars.forEach((earned,day)=>{if(earned)f.completions.push({date:shift(start,day),childId:c.id,taskId:task.id});});
     });
   });
@@ -151,9 +163,18 @@ function validateEntities(entities,child=false) {
     if(e.labels[0].date!==e.createdOn)fail('Missing original name history.');
   }
 }
-function validateFamily(f,withCode=true) {
+function validateFamily(f,withCode=true,requireSchedule=true) {
   if(!f||!validId(f.id)||(withCode&&!isValidCode(f.code)))fail('Invalid family details.');
   validateEntities(f.children,true);validateEntities(f.tasks);
+  if(requireSchedule)for(const task of f.tasks){
+    if(!Array.isArray(task.schedule)||!task.schedule.length||task.schedule.length>10000)fail('Missing or invalid work schedule.');
+    let previous='';
+    for(const setting of task.schedule){
+      if(!setting||!validDate(setting.date)||setting.date<task.createdOn||setting.date<=previous||typeof setting.repeatDaily!=='boolean')fail('Invalid dated repetition setting.');
+      previous=setting.date;
+    }
+    if(task.schedule[0].date!==task.createdOn)fail('Missing original work schedule.');
+  }
   if(!Array.isArray(f.completions)||f.completions.length>500000)fail('Invalid completion history.');
   const children=new Map(f.children.map(c=>[c.id,c])),tasks=new Map(f.tasks.map(t=>[t.id,t])),seen=new Set();
   for(const entry of f.completions){
@@ -165,15 +186,21 @@ function validateFamily(f,withCode=true) {
   if(f.legacyV1!==undefined)validateLegacyFamily(f.legacyV1,false);
   return f;
 }
+function migrateSchedules(original,withCode=true){
+  validateFamily(original,withCode,false);
+  const migrated=clone(original);
+  migrated.tasks.forEach(task=>{task.schedule=[{date:task.createdOn,repeatDaily:true}];});
+  return migrated;
+}
 function decodeStore(raw) {
   const data=JSON.parse(raw);
-  if(![1,SCHEMA_VERSION].includes(data?.schemaVersion))fail('This format needs a matching or newer tracker version.');
+  if(![1,2,SCHEMA_VERSION].includes(data?.schemaVersion))fail('This format needs a matching or newer tracker version.');
   if(!text(data.revision,100)||!checkIds(data.families)||data.families.length>30)fail('Invalid saved family list.');
-  const migrated=data.schemaVersion===1;
-  const converted=migrated?{schemaVersion:SCHEMA_VERSION,revision:uid(),families:data.families.map(f=>migrateFamily(f))}:data;
+  const migrated=data.schemaVersion!==SCHEMA_VERSION;
+  const converted=migrated?{...data,schemaVersion:SCHEMA_VERSION,revision:uid(),families:data.families.map(f=>data.schemaVersion===1?migrateFamily(f):migrateSchedules(f))}:data;
   converted.families.forEach(f=>validateFamily(f));
   if(new Set(converted.families.map(f=>f.code)).size!==converted.families.length)fail('Duplicate family codes.');
-  return {data:converted,migrated};
+  return {data:converted,migrated,sourceVersion:data.schemaVersion};
 }
 function storageWarning(message){$('storage-alert').hidden=false;$('storage-alert').textContent=message;}
 function setSaveStatus(){const bad=unavailable||unsaved||readBlocked;$('save-status').textContent=bad?'Not saved — download a backup':'Saved in this browser';$('save-status').classList.toggle('error',bad);}
@@ -182,8 +209,8 @@ function acceptDecoded(raw,decoded) {
   if(decoded.migrated){
     const converted=JSON.stringify(decoded.data);
     try{localStorage.setItem(STORAGE_KEY,converted);snapshot=converted;}
-    catch{snapshot=raw;readBlocked=true;unsaved=true;$('recover').hidden=false;storageWarning('The dated-history upgrade could not be saved. Your original data is untouched. Download stored data, free browser storage, and reload to retry.');}
-    announce('Your weekly tracker was upgraded to dated history. Old Mon–Sun stars use the Monday of the saved Week Of date. Kindness notes and reward settings are retained in JSON backups; only work completions count toward recognition.');
+    catch{snapshot=raw;readBlocked=true;unsaved=true;$('recover').hidden=false;storageWarning('The work-schedule upgrade could not be saved. Your original data is untouched. Download stored data, free browser storage, and reload to retry.');}
+    announce(decoded.sourceVersion===1?'Your weekly tracker was upgraded to dated history. Old Mon–Sun stars use the Monday of the saved Week Of date. Original notes and rewards remain in backups. Existing work stays daily.':'Repeat daily is now optional. Your existing work keeps repeating, and all saved stars and history are preserved.');
   }else snapshot=raw;
   store=decoded.data;
 }
@@ -214,14 +241,14 @@ function syncExternal(raw){
 function applyChange(change){if(!prepareChange()||!family())return false;change(family());save();return true;}
 function refreshUIForDate(f){const u=f.ui;if(u.asOf!==today()){if(u.day===u.asOf)u.day=today();if(u.historyDate===u.asOf)u.historyDate=today();u.asOf=today();return true;}return false;}
 function openFamily(id){activeId=id;rememberSession();if(!readBlocked&&refreshUIForDate(family()))save();lastRecognition='';render();}
-function gridEntities(f,date){const entries=f.completions.filter(e=>e.date===date),childIds=new Set(entries.map(e=>e.childId)),taskIds=new Set(entries.map(e=>e.taskId));return {entries,children:f.children.filter(c=>activeOn(c,date)||childIds.has(c.id)),tasks:f.tasks.filter(t=>activeOn(t,date)||taskIds.has(t.id))};}
+function gridEntities(f,date){const entries=f.completions.filter(e=>e.date===date),childIds=new Set(entries.map(e=>e.childId)),taskIds=new Set(entries.map(e=>e.taskId));return {entries,children:f.children.filter(c=>activeOn(c,date)||childIds.has(c.id)),tasks:f.tasks.filter(t=>scheduledOn(t,date)||taskIds.has(t.id))};}
 function completionKey(childId,taskId){return JSON.stringify([childId,taskId]);}
 function gridMarkup(f,date,print=false,subset=null){
   const data=gridEntities(f,date),children=subset||data.children;
   if(!children.length)return '<div class="empty"><h3>No children on this date yet.</h3><p>Add a child to start today. New children appear from the day they are added.</p></div>';
   if(!data.tasks.length)return '<div class="empty"><h3>A fresh page for good habits.</h3><p>No work was scheduled on this date. Add work to start today.</p></div>';
   const completed=new Set(data.entries.map(e=>completionKey(e.childId,e.taskId))),editable=editableDate(date)&&!readBlocked;
-  return `<table class="work-table" style="${print?'':`min-width:${280+children.length*160}px`}"><caption class="sr-only">Shared family work for ${esc(niceDate(date))}</caption><thead><tr><th scope="col" class="work-head">Work / Habit</th>${children.map(c=>{const label=labelAt(c,date),count=data.entries.filter(e=>e.childId===c.id).length;return `<th scope="col" class="child-heading" style="background:${label.color};${print?'':'width:160px'}"><strong>${esc(label.name||'Little star')}</strong><small id="score-${esc(c.id)}">${count} ★ completed</small>${!activeOn(c,date)?'<span class="badge">Archived</span>':''}${!print&&activeOn(c,today())?`<button class="edit-label" data-action="edit-child" data-id="${esc(c.id)}" aria-label="Edit ${esc(currentLabel(c).name||'child')}">Name / colour</button>`:''}</th>`;}).join('')}</tr></thead><tbody>${data.tasks.map(t=>{const name=labelAt(t,date).name||'Untitled work';return `<tr data-work="${esc(t.id)}"><th scope="row"><div class="work-label"><span>${esc(name)}${!activeOn(t,date)?'<span class="badge">Archived</span>':''}</span>${!print&&date===today()&&activeOn(t,today())?`<button class="edit-label" data-action="edit-task" data-id="${esc(t.id)}" aria-label="Edit work: ${esc(name)}">Edit</button>`:''}</div></th>${children.map(c=>{const earned=completed.has(completionKey(c.id,t.id)),available=activeOn(c,date)&&activeOn(t,date),label=labelAt(c,date);return `<td style="--child-colour:${label.color}">${!available&&!earned?'<span class="na" aria-label="Not scheduled">—</span>':print?`<span class="star-mark">${earned?'★':'☆'}</span>`:`<button class="star" data-action="toggle" data-child="${esc(c.id)}" data-task="${esc(t.id)}" aria-pressed="${earned}" aria-label="${esc(label.name||'Little star')}: ${esc(name)}, ${esc(niceDate(date))}" ${!editable||!available?'disabled':''}>${earned?'★':'☆'}</button>`}</td>`;}).join('')}</tr>`;}).join('')}</tbody></table>`;
+  return `<table class="work-table" style="${print?'':`min-width:${280+children.length*160}px`}"><caption class="sr-only">Shared family work for ${esc(niceDate(date))}</caption><thead><tr><th scope="col" class="work-head">Work / Habit</th>${children.map(c=>{const label=labelAt(c,date),count=data.entries.filter(e=>e.childId===c.id).length;return `<th scope="col" class="child-heading" style="background:${label.color};${print?'':'width:160px'}"><strong>${esc(label.name||'Little star')}</strong><small id="score-${esc(c.id)}">${count} ★ completed</small>${!activeOn(c,date)?'<span class="badge">Archived</span>':''}${!print&&activeOn(c,today())?`<button class="edit-label" data-action="edit-child" data-id="${esc(c.id)}" aria-label="Edit ${esc(currentLabel(c).name||'child')}">Name / colour</button>`:''}</th>`;}).join('')}</tr></thead><tbody>${data.tasks.map(t=>{const name=labelAt(t,date).name||'Untitled work';return `<tr data-work="${esc(t.id)}"><th scope="row"><div class="work-label"><span>${esc(name)}<span class="badge">${scheduleAt(t,date)?.repeatDaily?'Daily':'One-time'}</span>${!activeOn(t,date)?'<span class="badge">Archived</span>':!scheduledOn(t,date)?'<span class="badge" title="Saved completion retained outside the current schedule">Recorded</span>':''}</span>${!print&&date<=today()&&activeOn(t,today())?`<button class="edit-label" data-action="edit-task" data-id="${esc(t.id)}" aria-label="Edit work: ${esc(name)}">Edit</button>`:''}</div></th>${children.map(c=>{const earned=completed.has(completionKey(c.id,t.id)),available=activeOn(c,date)&&scheduledOn(t,date),label=labelAt(c,date);return `<td style="--child-colour:${label.color}">${!available&&!earned?'<span class="na" aria-label="Not scheduled">—</span>':print?`<span class="star-mark">${earned?'★':'☆'}</span>`:`<button class="star" data-action="toggle" data-child="${esc(c.id)}" data-task="${esc(t.id)}" aria-pressed="${earned}" aria-label="${esc(label.name||'Little star')}: ${esc(name)}, ${esc(niceDate(date))}" ${!editable||!available?'disabled':''}>${earned?'★':'☆'}</button>`}</td>`;}).join('')}</tr>`;}).join('')}</tbody></table>`;
 }
 function periodEntries(f,p,filter='all'){return f.completions.filter(e=>e.date>=p.start&&e.date<=p.end&&e.date<=today()&&(filter==='all'||e.childId===filter));}
 function awardCard(f,p,title){
@@ -312,6 +339,7 @@ function openEditor(type,id=null){
   editorState={type,id,familyId:f.id,original:entity?JSON.stringify(entity):null};$('editor-form').reset();$('editor-error').textContent='';
   $('editor-title').textContent=(id?'Edit ':'Add ')+(type==='child'?'a little star':'shared work');$('editor-name-label').textContent=type==='child'?'Child’s name':'Work / Habit';$('editor-name').maxLength=type==='child'?120:200;$('editor-name').value=entity?currentLabel(entity).name:'';
   $('editor-hint').textContent=type==='child'?'Choose a colour to make this child’s column easy to find. Changes apply from today.':'Every active child shares this work. Changes apply from today; earlier history stays the same.';
+  $('repeat-field').hidden=type!=='task';$('repeat-daily').checked=type==='task'&&!!entity&&!!scheduleAt(entity,today())?.repeatDaily;
   $('colour-field').hidden=type!=='child';$('archive-item').hidden=!id;$('archive-item').textContent=type==='child'?'Archive child':'Archive work';
   $('colour-options').innerHTML=PALETTE.map(([name,color])=>`<button type="button" class="swatch" role="radio" aria-checked="false" data-colour="${color}" style="--swatch:${color}" aria-label="${name}"></button>`).join('');
   const used=f.children.filter(c=>activeOn(c,today())).map(c=>currentLabel(c).color),color=entity&&type==='child'?currentLabel(entity).color:(PALETTE.find(p=>!used.includes(p[1]))||PALETTE[f.children.length%PALETTE.length])[1];chooseColour(color);
@@ -331,8 +359,14 @@ $('editor-form').addEventListener('submit',event=>{
   const list=type==='child'?f.children:f.tasks,limit=type==='child'?30:3000;
   if(!entity&&list.filter(e=>activeOn(e,today())).length>=limit){$('editor-error').textContent='The active list is full. Archive an item before adding another.';return;}
   const label={date:today(),name};if(type==='child')label.color=$('child-colour').value;
-  if(entity){if(currentLabel(entity).date===today())entity.labels[entity.labels.length-1]=label;else entity.labels.push(label);}
-  else list.push({id:uid(),createdOn:today(),archivedOn:null,labels:[label]});
+  if(entity){
+    if(currentLabel(entity).date===today())entity.labels[entity.labels.length-1]=label;else entity.labels.push(label);
+    if(type==='task')setRepetition(entity,$('repeat-daily').checked);
+  }else{
+    const item={id:uid(),createdOn:today(),archivedOn:null,labels:[label]};
+    if(type==='task')item.schedule=[{date:today(),repeatDaily:$('repeat-daily').checked}];
+    list.push(item);
+  }
   f.ui.day=today();f.ui.view='daily';save();$('editor').close();render();if(!entity&&type==='task')celebration(null,{kind:'added',anchor:$('add-work')});
 });
 $('archive-item').addEventListener('click',()=>{
@@ -345,7 +379,7 @@ $('grid').addEventListener('click',event=>{
   if(action==='edit-child'){openEditor('child',button.dataset.id);return;}if(action==='edit-task'){openEditor('task',button.dataset.id);return;}
   if(action!=='toggle'||!prepareChange()||!family())return;
   const f=family(),date=f.ui.day,child=f.children.find(c=>c.id===button.dataset.child),task=f.tasks.find(t=>t.id===button.dataset.task);
-  if(!editableDate(date)||!child||!task||!activeOn(child,date)||!activeOn(task,date)){announce('Only today and the previous two dates can be updated, for work and children scheduled on that date.');render();return;}
+  if(!editableDate(date)||!child||!task||!activeOn(child,date)||!scheduledOn(task,date)){announce('Only today and the previous two dates can be updated, for work and children scheduled on that date.');render();return;}
   const index=f.completions.findIndex(e=>e.date===date&&e.childId===child.id&&e.taskId===task.id),earned=index<0;
   if(earned)f.completions.push({date,childId:child.id,taskId:task.id});else f.completions.splice(index,1);
   save();render();const replacement=$('grid').querySelector(`[data-action="toggle"][data-child="${child.id}"][data-task="${task.id}"]`);replacement?.focus({preventScroll:true});
@@ -369,8 +403,8 @@ $('restore-file').addEventListener('change',async event=>{
   const file=event.target.files[0];if(!file)return;
   try{
     if(file.size>20*1024*1024)fail('Choose a backup smaller than 20 MB.');const imported=JSON.parse(await file.text());
-    if(imported?.app!=='little-stars'||![1,SCHEMA_VERSION].includes(imported.schemaVersion))fail('Choose a supported Little Stars family backup.');
-    const restored=imported.schemaVersion===1?migrateFamily(imported.family,false):validateFamily(imported.family,false);delete restored.code;if(restored.legacyV1)delete restored.legacyV1.code;
+    if(imported?.app!=='little-stars'||![1,2,SCHEMA_VERSION].includes(imported.schemaVersion))fail('Choose a supported Little Stars family backup.');
+    const restored=imported.schemaVersion===1?migrateFamily(imported.family,false):imported.schemaVersion===2?migrateSchedules(imported.family,false):validateFamily(imported.family,false);delete restored.code;if(restored.legacyV1)delete restored.legacyV1.code;
     if(!prepareChange())return;const f=family();
     if(f){
       if(!confirm('Replace this family’s children, shared work, and complete history with the backup? The current parent code stays. Other families will not change.'))return;

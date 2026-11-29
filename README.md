@@ -23,8 +23,21 @@ six-digit codes still work. Add children with a name and one of eight colours.
 Every active child has a coloured column in the same shared work grid. Work items
 are rows. Choose a date using the five tabs: two dates before today, today, and
 two dates after today. Only today and the previous two dates can be updated;
-future dates and earlier history are read-only. New children and work appear
-from their creation date onward.
+future dates and earlier history have read-only completion stars. New children
+appear from their creation date onward.
+
+When adding work, **Repeat daily** is unchecked by default: the work appears only
+on the date added. Check it to show the work on that date and following dates.
+Starter habits and previously saved work remain daily. Rows show a **Daily** or
+**One-time** label. Repetition never copies earned stars to another date.
+
+Editing repetition applies from today onward. Turning it off keeps today and
+all earlier schedules intact but stops future appearances; turning it on starts
+daily repetition today. You can reopen an unarchived work item's settings from
+an earlier grid to enable daily repetition again; this does not edit that past
+day. Renaming alone does not reschedule a one-time item. Existing completions
+outside a changed schedule remain visible as **Recorded**, count toward totals
+and recognition, and remain in history and backups.
 
 Use **Name / colour** or a work item's **Edit** button to change details. Name
 and colour changes take effect from today; dated labels preserve earlier views.
@@ -53,7 +66,8 @@ printing. The browser's print dialog also supports saving PDF.
 ### Saving, backups, and upgrades
 
 - Keep the `little-stars.family-tracker` localStorage key permanent. Schema
-  version 2 stores dated completions, child/work lifetimes, and dated labels.
+  version 3 stores dated completions, child/work lifetimes, dated labels, and
+  dated work-repetition settings.
   Different browser profiles and devices have independent data. Multiple local
   families can use different codes.
 - The parent code is a convenience gate, not authentication or encryption.
@@ -64,7 +78,11 @@ printing. The browser's print dialog also supports saving PDF.
   stay the same. Do not clear storage or change the key for a release. A domain
   change requires JSON transfer. Clearing browser data and private browsing may
   remove data. Storage for directly opened `file:` URLs depends on the browser.
-- Version-1 stores upgrade automatically. Their Monday–Sunday stars map to the
+- Version-2 stores upgrade automatically by adding a daily schedule starting at
+  each work item's original creation date. Existing IDs, names, archives, stars,
+  label history, and legacy data are retained. Schedule changes are recorded by
+  effective date so they cannot rewrite earlier scheduling.
+- Version-1 stores also upgrade automatically. Their Monday–Sunday stars map to the
   Monday of the calendar week containing the saved Week Of date. Matching work
   names merge across children; repeated names within a child and unnamed tasks
   stay distinct. All earned work stars are kept. Original family details,
@@ -79,8 +97,8 @@ printing. The browser's print dialog also supports saving PDF.
   backup can be downloaded before reloading. Records are never pruned silently.
 
 **Backup JSON** exports the open family's full history and legacy data, excluding
-the parent code. **Restore JSON** validates version-1 or version-2 family backups
-before replacing an open family, with confirmation. From the access screen it
-restores into a new family with a new parent code. Exported history is version 2;
+the parent code. **Restore JSON** validates version-1, version-2, or version-3 family
+backups before replacing an open family, with confirmation. From the access screen it
+restores into a new family with a new parent code. Exported history is version 3;
 older tracker code cannot open it. Back up regularly, especially before replacing
 a family or moving to another browser or device.
